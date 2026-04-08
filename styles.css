@@ -1,0 +1,479 @@
+:root {
+    --main-color: #d3ad7f;
+    --black: #13131a;
+    --bg: #010103;
+    --border: 0.1rem solid rgba(255, 255, 255, 0.3);
+    font-size: 10px;
+}
+* {
+    margin: 0;
+    padding: 0;
+    outline: none;
+    border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: 0.2s linear;
+    font-family: "Roboto", sans-serif;
+
+}
+
+body {
+    background-color: var(--bg);
+}
+
+section {
+    padding: 3rem 2rem;
+    margin: 0 auto;
+    max-width: 1200px;
+
+}
+
+.header {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    border-bottom:  var(--border);
+}
+
+.header section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+}
+ 
+/* ===== Navegação ===== */
+.nav-bar a {
+    margin: 0 1rem;
+    font-size: 1.8rem;
+    color: #fff;   
+}
+/* ===== No CSS, o :hover é uma pseudo-classe usada para aplicar
+ estilos a um elemento quando o usuário passa o cursor do mouse 
+ sobre ele. 
+ (ou, em dispositivos touch, quando o elemento é tocado ou focado,
+  dependendo do navegador). =====*/
+.nav-bar a:hover  { /* Quando o mouse passa sobre um link na barra de navegação */
+    color: var(--main-color);
+    border-bottom: 0.1rem solid var(--main-color); /* Adiciona uma borda inferior ao link para destacar a interação */
+    padding-bottom: 0.5rem; /* Adiciona um espaçamento inferior para criar um efeito visual mais agradável */
+    font-size: 2rem; /* Aumenta o tamanho da fonte para destacar ainda mais o link quando o mouse passa sobre ele */
+}
+
+/* ===== Ícons muito simples, 
+apenas para dar um toque a mais no estilo do site mudando os icone,
+ajustando o tamnho, largura, espaçamento  ===== */
+
+.icons {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icons img {
+    margin: 1rem; /* Espaçamento entre os ícones */
+    cursor: pointer;
+   
+}
+
+/* ===== Hover no icone de pesquisa ou de compras ===== */
+.icons img:hover {
+    width: 40px; /* Aumenta a Largura do ícone para 40px quando o mouse passa sobre ele */
+    height: 40px;
+}
+
+/* ====================== CARRINHO ====================== */
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    
+
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #e76f51;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 380px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+    transition: right 0.4s ease;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    padding: 20px;
+    background: #4a2f1f;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-cart {
+    font-size: 28px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.cart-items {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.cart-item-info p {
+    color: #e76f51;
+    font-weight: 600;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.quantity button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #ccc;
+    background: white;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.cart-total {
+    padding: 20px;
+    border-top: 1px solid #ddd;
+    font-size: 1.3rem;
+}
+
+.cart-actions {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-limpar {
+    background: #ddd;
+    color: #333;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-finalizar {
+    background: #4a2f1f;
+    color: white;
+    padding: 16px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1999;
+    display: none;
+}
+
+.cart-overlay.show {
+    display: block;
+}
+
+/* ===== Estilo do Botão ===== */
+.btn {
+    background: var(--main-color); /* Usando a variavel para cor de fundo */
+    color: #fff; /* Cor do texto do botão */
+    padding: 1rem 3rem; /* Espaçamento interno do botão (1rem vertical, 3rem horizontal) */
+    border-radius: 0.5rem; /* Bordas arredondadas do botão */
+    font-size: 1.8rem; /* Tamanho da fonte do texto do botão */
+    cursor: pointer; /* Cursor de ponteiro para indicar que é clicável */
+    margin-top: 1rem; /* Espaçamento superior para separar o botão do conteúdo acima */
+    display: inline-block; /*Garante que o botão seja tratado como um elemento de bloco em linha, permitindo que ele tenha largura e alturaa definidas, além de permitir que ele seja clicável. */
+} 
+
+.btn:hover {
+   letter-spacing: 0.1rem; /* Aumenta o espaçamento entre as Letras do texto do botão para 0.1rem quando o mouse passa sobre ele, criando um efeito visual de expanção do texto. */
+}
+
+.btn-to-cart {
+    background: var(--main-color); /* Usando a variavel para cor de fundo */
+    color: #fff; /* Cor do texto do botão */
+    padding: 1rem 3rem; /* Espaçamento interno do botão (1rem vertical, 3rem horizontal) */
+    border-radius: 0.5rem; /* Bordas arredondadas do botão */
+    font-size: 1.8rem; /* Tamanho da fonte do texto do botão */
+    cursor: pointer; /* Cursor de ponteiro para indicar que é clicável */
+    margin-top: 1rem; /* Espaçamento superior para separar o botão do conteúdo acima */
+    display: inline-block; /*Garante que o botão seja tratado como um elemento de bloco em linha, permitindo que ele tenha largura e alturaa definidas, além de permitir que ele seja clicável. */
+} 
+
+.btn-to-cart:hover {
+    letter-spacing: 0.1rem;
+
+}
+
+.home-container {
+     background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
+                url('./img/yw2z1.jpg');
+    height: 100vh; /* Define a altura do container para ocupar toda a altura da janela */
+    background-size: cover; /* Garante que a imagem de fundo cubra toda a área do container */
+    background-position: center; /* centraliza a imagem de fundo */
+}
+
+.home-container section {
+    display: flex; /* Usa flexbox para organizar o conteúdo dentro do container */
+    align-items: center; /* Alinha o conteúdo verticalmente ao centro do container */
+    min-height: 100vh; /* Garante que a seção ocupe pelo menos a altura total da janela, mesmo que o conteúdo seja menor */
+}
+
+.content {
+    max-width: 60rem; /* Define a Largura  máxima do conteúdo dentro do container para 60rem */
+}
+
+.content h2 {
+   color: #fff; /* Cor do texto dentro do container */
+   font-size: 6rem; /* Tamanho da fonte do texto */
+}
+
+.content p {
+   color: #fff; /* Cor do texto dentro do container */
+   font-size: 3rem; /* Tamanho da fonte do texto */
+   font-weight: 150; /* Define a espessura da fonte para um valor mais Leve (100 é geralmente considerado muito Leve) */
+   line-height: 1.8; /*Define a altura da linha para 1.8 vezes o tamanho da fonte, melhorando a Legibilidade do texto */
+   padding: 1rem 0; /* Adiciona um espaçamento vertical de 1rem acíma e abaixo do parágrafo, separando-o do conteúdo adjacente */
+}
+
+.title {
+    font-size: 4rem;
+    color: var(--main-color);
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.title span {
+    color: white;
+    text-transform: uppercase;
+}
+
+.about .row{
+    display: flex;
+    align-items: center;
+    background:  var(--black);
+    gap: 1.5rem;
+}
+
+.about .row .content {
+    padding: 2rem;
+}
+
+.about .row .content h3 {
+    font-size: 3rem;
+    color: white;
+}
+
+.about .row .content p {
+    font-size: 1.6rem;
+    color: #fff;
+    padding: 1rem 0;
+    line-height: 1.8;
+}
+
+.container-image {
+   width: 800px;
+   height: auto;
+
+}
+
+.box-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); /* Define a responsive grid layout, where columns automatically adjust to fit the available space, with a minimum size of 30 rem and a maximum size of 1 fr (a fraction of the available space). */
+    gap: 1.5rem;
+}
+
+.menu .box-container .box {
+    text-align: center;
+    border: var(--border);
+    padding: 5rem;
+    cursor: pointer;
+}
+
+
+.menu .box-container .box img {
+    height: 10rem;
+}
+
+.menu .box-container .box h3 {
+    color: #fff;
+    font-size: 2rem;
+    padding: 1rem 0;
+}
+
+.menu .box-container .box .price {
+    color: white;
+    font-size: 2.5rem;
+    padding: 0.5rem 0;
+}
+
+.menu .box-container .box .price span {
+    font-size: 1.5rem;
+    text-decoration: line-through;
+    font-weight: lighter;
+}
+
+.menu .box-container .box:hover {
+    background-color: #fff;
+}
+
+.menu .box-container .box:hover>*{
+    color: var(--black);
+
+}
+
+.review .box-container {
+    color: var(--black);
+}
+
+.review .box-container .box {
+    border: var(--border);
+    text-align: center;
+    padding: 3rem 2rem;
+}
+
+.review .box-container .box p {
+    font-size: 1.5rem;
+    color: #fff;
+    padding: 2rem 0;
+    line-height: 1.8;
+    font-weight: lighter;
+}
+.review .box-container .box h3 {
+    color: white;
+    font-size: 2rem;
+    margin: 1rem 0;
+}
+
+.review .box-container .box .user {
+    height: 7rem;
+    width: 7rem;
+    border-radius: 50%;
+}
+
+.address {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.footer {
+    text-align: center;
+}
+
+.footer .share {
+    padding: 1rem 0;
+}
+
+.footer .share img {
+    margin: 0.3rem;
+    cursor: pointer;
+    border-radius: 50%;
+    padding: 1rem;
+}
+
+.footer .share img:hover {
+    background-color: var(--main-color);
+}
+
+.menu-container {
+    display: flex;
+    flex-wrap: wrap; /* Permite que os itens do menu se quebrem em varias linhas, se necessário, para se ajustar ao espaço disponível. */
+    justify-content: center;
+    gap: 20;
+}
+
+/* ====================== RESPONSIVO (Celular) ====================== */
+@media (max-width: 768px) { /* Aplica as seguintes regras de estilo quando a Largura da tela for igual ou menos que 768px (típico para dispositivos móveis) */
+    .header {
+        flex-direction: column;
+    }
+
+    .about-container {
+        flex-direction: column;
+    }
+
+    .menu-item {
+        width: 100%;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+ 
+
+
+
+
+
+}

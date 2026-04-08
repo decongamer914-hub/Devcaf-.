@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <script async src="script.js"> </script>
+    <title>Dev Café</title>
+</head>
+
+<body>
+
+    <script src="https://code.tidio.co/SEU_CODIGO_AQUI.js" async></script>
+    <header class="header">
+        <section>
+            <a href="#" class="logo">
+                <img src="./img/logo.png" alt="logo">
+            </a>
+            <nav class="nav-bar">
+                <a href="#home">Home</a>
+                <a href="#about">Sobre</a>
+                <a href="#menu">Menu</a>
+                <a href="#reviews">Avaliações</a>
+                <a href="#address">Endereço</a>
+            </nav>
+            <!-- icons -->
+            <div class="icons">
+                <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/search--v1.png"
+                    alt="Buscar">
+
+                <!-- button the Cart -->
+                <div class="cart-icon" onclick="toggleCart()">
+                    <img width="30" height="30" src="https://img.icons8.com/ios-glyphs/30/ffffff/shopping-cart--v1.png"
+                        alt="Carrinho">
+                    <span id="cart-count" class="cart-count">0</span>
+                </div>
+            </div>
+            <!-- ==================== CARRINHO DE COMPRAS ==================== -->
+            <div id="cart-sidebar" class="cart-sidebar">
+                <div class="cart-header">
+                    <h3>🛒 Seu Carrinho</h3>
+                    <span class="close-cart" onclick="toggleCart()">✕</span>
+                </div>
+
+                <div id="cart-items" class="cart-items">
+                    <!-- Os itens são adicionados aqui via JavaScript -->
+                </div>
+
+                <div class="cart-total">
+                    <p>Total: <strong id="cart-total">R$ 0,00</strong></p>
+                </div>
+
+                <div class="cart-actions">
+                    <button onclick="limparCarrinho()" class="btn-limpar">Limpar Carrinho</button>
+                    <button onclick="finalizarCompra()" class="btn-finalizar">Finalizar Pedido</button>
+                </div>
+            </div>
+
+            <!-- Overlay escuro quando o carrinho abre -->
+            <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+        </section>
+    </header>
+    <div class="home-container">
+        <section id="home" class="home">
+            <div class="content">
+                <h2>DEV O MELHOR AROMA QUE VOCÊ IRÁ SENTIR.</h2>
+                <!-- Título principal da seção Home, destacando o nome do café e sugerindo que é uma experiência sensorial agradável -->
+                <P>Sabemos que grandes sistemas nascem de grandes ideias e, muitas vezes, de noites em claro. O DEVCAFE
+                    existe para ser o suporte de quem constrói o futuro, transformando cada xícara de café no fôlego
+                    necessário para o seu próximo grande deploy.</P>
+                <a href="#" class="btn">Pegue o seu AGORA!</a>
+            </div>
+        </section>
+    </div>
+    <section id="about" class="about">
+        <h2 class="title">Sobre <span>Nós</span> </h2>
+        <div class="row">
+            <div class="container-image">
+                <img src="./img/WWnGj.jpg" alt="sobre-nós">
+            </div>
+            <div class="content">
+                <h3>O que faz Nosso Café o Melhor</h3>
+                <p>Desde 1990, trazendo o melhor grão selecionado para o seu dia a dia" ou "Ambiente aconchegante e
+                    Wi-Fi liberado para desenvolvedores.</p>
+                <p>Mais do que uma cafeteria, somos o porto seguro da comunidade tech. No DEVCAFE, honramos a
+                    persistência de cada desenvolvedor, oferecendo o combustível perfeito para que você continue
+                    transformando lógica em realidade.</p>
+                <a href="#about" class="btn">Saiba Mais</a>
+            </div>
+        </div>
+    </section>
+    <section class="menu" id="menu">
+        <h2 class="title">Nosso <span>Menu</span></h2>
+
+        <div class="box-container">
+            <div class="box">
+                <img src="./img/menu-1.png" alt="item-1">
+                <h3>Café coado</h3>
+                <div class="price">R$ 15,99 <span>R$ 20,99</span></div>
+                <a href="#" class="btn" onclick="addToCart('Café Coado', 15.99, './img/menu-1.png')">Adicionar ao
+                    Carrinho</a>
+            </div>
+            <div class="box">
+                <img src="./img/menu-2.png" alt="item-1">
+                <h3>Café forte</h3>
+                <div class="price">R$ 5,99 <span>R$ 10,99</span></div>
+                <a href="#" class="btn" onclick="addToCart('Café forte', 5.99, './img/menu-1.png')">Adicionar ao
+                    Carrinho</a>
+            </div>
+            <div class="box">
+                <img src="./img/menu-3.png" alt="item-1">
+                <h3>Café com açúcar</h3>
+                <div class="price">R$ 15,99 <span>R$ 25,99</span></div>
+                <a href="#" class="btn" onclick="addToCart('Café com açúcar', 15.99, './img/menu-1.png')">Adicionar ao
+                    Carrinho</a>
+            </div>
+            <div class="box">
+                <img src="./img/menu-4 (1).png" alt="item-1">
+                <h3>Café com Leite</h3>
+                <div class="price">R$ 12,99 <span>R$ 15,99</span></div>
+                <a href="#" class="btn" onclick="addToCart('Café com Leite', 12.99, './img/menu-1.png')">Adicionar ao
+                    Carrinho</a>
+            </div>
+            <div class="box">
+                <img src="./img/menu-5.png" alt="item-1">
+                <h3>Cappuccino</h3>
+                <div class="price">R$ 8,50 <span>R$ 12,99</span></div>
+                <a href="#" class="btn" onclick="addToCart('Cappucino', 8.50, './img/menu-1.png')">Adicionar ao
+                    Carrinho</a>
+            </div>
+            <div class="box">
+                <img src="./img/menu-6.png" alt="item-1">
+                <h3>Café Puro</h3>
+                <div class="price">R$ 12,99 <span>R$ 20,99</span></div>
+                <a href="#" class="btn" onclick="addToCart('Café Puro', 12.99, './img/menu-1.png')">Adicionar ao
+                    Carrinho</a>
+            </div>
+        </div>
+    </section>
+    <section class="review" id="reviews">
+        <h2 class="title">Nossos<span> Clientes</span></h2>
+
+        <div class="box-container">
+            <div class="box">
+                <img src="./img/quote-img.png" alt="comentario">
+                <p>"Melhor lugar para codar
+                    e tomar um café forte!".
+                </p>
+                <img src="./img/pic-1.png" alt="photo-client" class="user">
+                <h3>João da Silva</h3>
+                <div class="stars">
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star-half-empty.png"
+                        alt="star-half-empty" />
+                </div>
+            </div>
+            <div class="box">
+                <img src="./img/quote-img.png" alt="comentario">
+                <p>Café forte e Wi-Fi veloz. Não preciso de mais nada.
+                </p>
+                <img src="./img/pic-2.png" alt="photo-client" class="user">
+                <h3>Maria da Conceição</h3>
+                <div class="stars">
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star-half-empty.png"
+                        alt="star-half-empty" />
+                </div>
+            </div>
+            <div class="box">
+                <img src="./img/quote-img.png" alt="comentario">
+                <p>O melhor espresso para quem vive de deploy.
+                </p>
+                <img src="./img/pic-3.png" alt="photo-client" class="user">
+                <h3>José do Santos</h3>
+                <div class="stars">
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star--v1.png"
+                        alt="star--v1" />
+                    <img width="30" height="30" src="https://img.icons8.com/ios-filled/30/ffffff/star-half-empty.png"
+                        alt="star-half-empty" />
+                </div>
+            </div>
+        </div>
+
+    </section>
+    <section class="address" id="address">
+        <h2 class="title">Nosso <span>Endereço</span></h2>
+
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3719.237362277821!2d-50.442397623903716!3d-21.22243417985482!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9496439ddacc13af%3A0x575e992aef265b5f!2sO%20Caf%C3%A9%20Du%20Preto!5e0!3m2!1spt-BR!2sbr!4v1775511649713!5m2!1spt-BR!2sbr"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <section class="footer">
+        <div class="share">
+            <img width="50" height="50" src="https://img.icons8.com/ios-glyphs/50/ffffff/instagram-new.png"
+                alt="instagram-new" />
+            <img width="50" height="50" src="https://img.icons8.com/ios-glyphs/50/ffffff/facebook-new.png"
+                alt="facebook-new" />
+            <img width="50" height="50" src="https://img.icons8.com/ios-glyphs/50/ffffff/twitterx--v1.png"
+                alt="twitterx--v1" />
+        </div>
+    </section>
+    <script>
+        // Array para armazenar os itens do carrinho
+        let cart = [];
+
+        // Função para adicionar produto ao carrinho
+        function addToCart(nome, preco, imagem) {
+            const existingItem = cart.find(item => item.nome === nome);
+
+            if (existingItem) {
+                existingItem.quantidade += 1;
+            } else {
+                cart.push({
+                    nome: nome,
+                    preco: preco,
+                    imagem: imagem,
+                    quantidade: 1
+                });
+            }
+
+            atualizarCarrinho();
+            alert(`${nome} adicionado ao carrinho! ☕`);
+        }
+
+        // Atualiza visual do carrinho
+        function atualizarCarrinho() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+
+            cartItems.innerHTML = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.preco * item.quantidade;
+                total += itemTotal;
+
+                cartItems.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.imagem}" alt="${item.nome}">
+                <div class="cart-item-info">
+                    <h4>${item.nome}</h4>
+                    <p>R$ ${item.preco.toFixed(2)}</p>
+                    <div class="quantity">
+                        <button onclick="mudarQuantidade(${index}, -1)">-</button>
+                        <span>${item.quantidade}</span>
+                        <button onclick="mudarQuantidade(${index}, 1)">+</button>
+                    </div>
+                </div>
+                <div style="text-align: right;">
+                    <p><strong>R$ ${itemTotal.toFixed(2)}</strong></p>
+                    <button onclick="removerItem(${index})" style="color: red; background:none; border:none; cursor:pointer;">Remover</button>
+                </div>
+            </div>
+        `;
+            });
+
+            cartCount.textContent = cart.reduce((acc, item) => acc + item.quantidade, 0);
+            cartTotal.textContent = `R$ ${total.toFixed(2)}`;
+        }
+
+        // Mudar quantidade
+        function mudarQuantidade(index, change) {
+            cart[index].quantidade += change;
+            if (cart[index].quantidade < 1) cart[index].quantidade = 1;
+            atualizarCarrinho();
+        }
+
+        // Remover item
+        function removerItem(index) {
+            cart.splice(index, 1);
+            atualizarCarrinho();
+        }
+
+        // Limpar carrinho
+        function limparCarrinho() {
+            if (confirm("Tem certeza que deseja limpar o carrinho?")) {
+                cart = [];
+                atualizarCarrinho();
+            }
+        }
+
+        // Finalizar compra (simulação)
+        function finalizarCompra() {
+            if (cart.length === 0) {
+                alert("Seu carrinho está vazio!");
+                return;
+            }
+            alert("✅ Pedido realizado com sucesso! Obrigado por comprar no Dev Café ☕");
+            cart = [];
+            atualizarCarrinho();
+            toggleCart();
+        }
+
+        // Abrir/Fechar carrinho
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            const overlay = document.getElementById('cart-overlay');
+
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+        }
+    </script>
+
+    <script async src="https://app.gptmaker.ai/widget/3F143AC85F2A7095C19F4674C9FE6AAC/float.js">
+    </script>
+
+</body>
+
+</html>
